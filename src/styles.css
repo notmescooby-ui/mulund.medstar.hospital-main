@@ -44,8 +44,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+  --font-display: "Fraunces", "Noto Sans Devanagari", "Nirmala UI", ui-serif, Georgia, serif;
+  --font-sans: "Inter Tight Variable", "Inter Tight", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
   --animate-fade-in: fade-in 0.7s ease-out both;
   --animate-fade-up: fade-up 0.9s cubic-bezier(0.22,1,0.36,1) both;
   --animate-scale-in: scale-in 0.5s ease-out both;
@@ -132,6 +132,29 @@
     font-feature-settings: "ss01", "cv11";
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; font-weight: 500; font-optical-sizing: auto; }
+  html[lang="hi"],
+  html[lang="mr"] {
+    --font-display: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", system-ui, sans-serif;
+    --font-sans: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Inter Tight Variable", system-ui, sans-serif;
+  }
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4,
+  html[lang="mr"] h1,
+  html[lang="mr"] h2,
+  html[lang="mr"] h3,
+  html[lang="mr"] h4 {
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+  html[lang="hi"] .eyebrow,
+  html[lang="hi"] .eyebrow-dark,
+  html[lang="mr"] .eyebrow,
+  html[lang="mr"] .eyebrow-dark {
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
   ::selection { background: var(--navy); color: white; }
 }
 

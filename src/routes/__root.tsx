@@ -8,11 +8,15 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import appCss from "../styles.css?url";
-import "@/lib/i18n";
+import i18n, { LANG_STORAGE_KEY, isSupportedLanguage } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
+import { SITE } from "@/lib/site";
+import { absoluteUrl, hospitalSchema, websiteSchema } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -68,22 +72,48 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#16294a" },
       { title: "Medstar Multispeciality Hospital and ICU — Mulund West, Mumbai" },
       {
         name: "description",
         content:
           "Medstar Multispeciality Hospital and ICU in Mulund West, Mumbai — modern multispeciality care, 24×7 emergency & ICU, expert specialists. A Star in Health Care.",
       },
-      { name: "author", content: "Medstar Hospital" },
-      { property: "og:title", content: "Medstar Multispeciality Hospital and ICU" },
+      { name: "author", content: SITE.short },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: SITE.name },
       {
         property: "og:description",
-        content: "Modern multispeciality hospital with 24×7 ICU & emergency care in Mulund West, Mumbai.",
+        content:
+          "Modern multispeciality hospital with 24×7 ICU & emergency care in Mulund West, Mumbai.",
       },
-      { property: "og:type", content: "website" },
+      { property: "og:image", content: absoluteUrl("/og-image.jpg") },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: absoluteUrl("/og-image.jpg") },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap",
+      },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+    ],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(hospitalSchema()) },
+      { type: "application/ld+json", children: JSON.stringify(websiteSchema()) },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -107,10 +137,28 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { i18n: i18nInstance } = useTranslation();
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (isSupportedLanguage(saved) && saved !== i18n.language) {
+        void i18n.changeLanguage(saved);
+      }
+      document.documentElement.lang = isSupportedLanguage(saved) ? saved : i18n.language || "en";
+    } catch {
+      document.documentElement.lang = i18n.language || "en";
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = i18nInstance.language || "en";
+  }, [i18nInstance.language]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <Header />
-      <main className="min-h-screen pt-24">
+      <main className="min-h-screen pt-28 sm:pt-32">
         <Outlet />
       </main>
       <Footer />

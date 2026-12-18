@@ -1,42 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Mail, MapPin, MessageCircle, Phone, Send, Siren } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone, Send, Siren } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { breadcrumbSchema, buildPageHead, webPageSchema } from "@/lib/seo";
 import { Reveal } from "@/components/Reveal";
+import { FaqSection, type FaqEntry } from "@/components/FaqSection";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact & Book Appointment — Medstar Hospital, Mulund West" },
-      {
-        name: "description",
-        content:
-          "Contact Medstar Multispeciality Hospital and ICU in Mulund West, Mumbai. Book appointments, request callbacks or reach our 24×7 emergency line.",
-      },
-      { property: "og:title", content: "Contact Medstar Hospital" },
-      {
-        property: "og:description",
-        content: "Reach Medstar Hospital — call, WhatsApp or visit us in Mulund West, Mumbai.",
-      },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Contact & Book Appointment — Medstar Hospital, Mulund West",
+      description:
+        "Contact Medstar Multispeciality Hospital and ICU in Mulund West, Mumbai. Book appointments, request callbacks or reach our 24×7 emergency line.",
+      path: "/contact",
+      ogTitle: "Contact Medstar Hospital",
+      ogDescription: "Reach Medstar Hospital — call, WhatsApp or visit us in Mulund West, Mumbai.",
+      jsonLd: [
+        webPageSchema(
+          "ContactPage",
+          "Contact & Book Appointment — Medstar Hospital",
+          "Reach Medstar Multispeciality Hospital and ICU in Mulund West, Mumbai.",
+          "/contact",
+        ),
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]),
+      ],
+    }),
   component: ContactPage,
 });
 
 function ContactPage() {
   const { t } = useTranslation();
   const [sent, setSent] = useState(false);
+  const faqs = t("contact.faqs", { returnObjects: true }) as FaqEntry[];
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const name = data.get("name");
-    const phone = data.get("phone");
-    const dept = data.get("department");
-    const msg = data.get("message");
-    const text = `Hi Medstar, I'd like to book an appointment.%0A%0AName: ${name}%0APhone: ${phone}%0ADepartment: ${dept}%0AMessage: ${msg}`;
-    window.open(`${SITE.whatsapp}?text=${text}`, "_blank");
+    const name = String(data.get("name") ?? "");
+    const phone = String(data.get("phone") ?? "");
+    const dept = String(data.get("department") ?? "");
+    const msg = String(data.get("message") ?? "");
+    const text = `Hi Medstar, I'd like to book an appointment.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ADepartment: ${encodeURIComponent(dept)}%0AMessage: ${encodeURIComponent(msg)}`;
+    window.open(`${SITE.whatsapp}?text=${text}`, "_blank", "noopener,noreferrer");
     setSent(true);
   };
 
@@ -44,23 +53,24 @@ function ContactPage() {
     <div className="overflow-x-hidden">
       <section className="bg-hero">
         <div className="container-px mx-auto max-w-7xl py-16 lg:py-24 text-center space-y-5">
-          <span className="eyebrow">
-            {t("contact.getInTouch")}
-          </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display text-navy tracking-tight leading-tight">
-            {t("contact.wereHere")}{" "}
-            <span className="italic font-normal text-teal">{t("contact.wheneverNeeded")}</span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-muted-foreground">{t("contact.subtitle")}</p>
+          <Reveal immediate>
+            <span className="eyebrow">{t("contact.getInTouch")}</span>
+            <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-display text-navy tracking-tight leading-tight">
+              {t("contact.wereHere")}{" "}
+              <span className="italic font-normal text-teal">{t("contact.wheneverNeeded")}</span>
+            </h1>
+            <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">{t("contact.subtitle")}</p>
+          </Reveal>
         </div>
       </section>
 
       <section className="container-px mx-auto max-w-7xl py-16">
         <div className="grid lg:grid-cols-12 gap-8">
-          {/* Form */}
           <Reveal className="lg:col-span-7">
             <div className="rounded-3xl border bg-card p-7 sm:p-10 shadow-elegant">
-              <h2 className="font-display text-2xl sm:text-3xl text-navy font-semibold">{t("contact.bookAppointment")}</h2>
+              <h2 className="font-display text-2xl sm:text-3xl text-navy font-semibold">
+                {t("contact.bookAppointment")}
+              </h2>
               <p className="text-sm text-muted-foreground mt-1">{t("contact.formSubtitle")}</p>
               <form onSubmit={onSubmit} className="mt-6 grid sm:grid-cols-2 gap-4">
                 <Field
@@ -88,10 +98,14 @@ function ContactPage() {
                   placeholder={t("contact.placeholders.department")}
                 />
                 <div className="sm:col-span-2 space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <label
+                    htmlFor="contact-message"
+                    className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                  >
                     {t("contact.fields.message")}
                   </label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     rows={4}
                     placeholder={t("contact.placeholders.message")}
@@ -102,7 +116,7 @@ function ContactPage() {
                   <p className="text-xs text-muted-foreground">{t("contact.consentText")}</p>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 bg-navy text-white px-6 py-3.5 rounded-full text-sm font-semibold shadow-soft hover:bg-teal hover:scale-102 transition"
+                    className="inline-flex items-center gap-2 bg-navy text-white px-6 py-3.5 rounded-full text-sm font-semibold shadow-soft hover:bg-teal transition cursor-pointer"
                   >
                     <Send className="size-4" /> {t("contact.sendRequest")}
                   </button>
@@ -116,11 +130,10 @@ function ContactPage() {
             </div>
           </Reveal>
 
-          {/* Info */}
-          <Reveal delay={120} className="lg:col-span-5 space-y-5">
+          <Reveal delay={120} className="lg:col-span-5 space-y-4">
             <a
               href={SITE.phoneLink}
-              className="block rounded-3xl bg-red text-white p-6 shadow-elegant hover:scale-[1.02] transition-transform duration-300"
+              className="block rounded-3xl bg-red text-white p-6 shadow-elegant hover:scale-[1.01] transition-transform duration-300"
             >
               <div className="flex items-center gap-3">
                 <div className="grid place-items-center size-12 rounded-2xl bg-white/20">
@@ -156,20 +169,33 @@ function ContactPage() {
             <InfoCard
               icon={MapPin}
               title={t("contact.visitUs")}
-              body={SITE.address}
+              body={t("common.addressFull")}
               href={SITE.mapsLink}
               external
             />
+            <div className="rounded-2xl border bg-card p-5 shadow-card flex gap-4">
+              <div className="grid place-items-center size-12 rounded-xl bg-navy/5 text-navy shrink-0">
+                <Clock className="size-5" />
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                  {t("contact.hoursTitle")}
+                </div>
+                <div className="text-sm font-semibold mt-1">{t("common.opdHours")}</div>
+                <div className="text-xs text-muted-foreground mt-0.5">
+                  {t("common.emergencyHours")}
+                </div>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Map */}
       <section className="container-px mx-auto max-w-7xl pb-20">
         <Reveal>
           <div className="rounded-3xl overflow-hidden border shadow-elegant aspect-[16/9] sm:aspect-[21/9] bg-muted">
             <iframe
-              title="Medstar Hospital location map"
+              title={t("contact.mapTitle")}
               src={SITE.mapsEmbed}
               className="w-full h-full border-0"
               loading="lazy"
@@ -178,6 +204,10 @@ function ContactPage() {
           </div>
         </Reveal>
       </section>
+
+      <FaqSection eyebrow={t("contact.faqEyebrow")} title={t("contact.faqTitle")} items={faqs} />
+
+      <FaqSection eyebrow={t("contact.faqEyebrow")} title={t("contact.faqTitle")} items={faqs} />
     </div>
   );
 }
@@ -195,13 +225,18 @@ function Field({
   required?: boolean;
   placeholder?: string;
 }) {
+  const id = `contact-${name}`;
   return (
     <div className="space-y-1.5">
-      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <label
+        htmlFor={id}
+        className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+      >
         {label}
         {required && " *"}
       </label>
       <input
+        id={id}
         name={name}
         type={type}
         required={required}
@@ -229,7 +264,7 @@ function InfoCard({
     <a
       href={href}
       target={external ? "_blank" : undefined}
-      rel={external ? "noreferrer" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       className="block rounded-2xl border bg-card p-5 shadow-card hover:shadow-elegant hover:-translate-y-0.5 transition-all"
     >
       <div className="flex gap-4">

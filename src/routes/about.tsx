@@ -3,55 +3,67 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   Award,
+  CheckCircle2,
   HeartHandshake,
   ShieldCheck,
   Sparkles,
   Stethoscope,
   Users,
 } from "lucide-react";
-import deluxeRoomImg from "@/assets/deluxe-gallery.png";
+import deluxeRoomImg from "@/assets/deluxe-gallery.jpg";
 import icuImg from "@/assets/iccu 2.jpg";
 import hospitalImg from "@/assets/opd 1.jpg";
 import { Reveal } from "@/components/Reveal";
+import { FaqSection, type FaqEntry } from "@/components/FaqSection";
+import { breadcrumbSchema, buildPageHead, webPageSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Medstar Hospital — Mulund West, Mumbai" },
-      {
-        name: "description",
-        content:
-          "Learn about Medstar Multispeciality Hospital and ICU — our story, founder, vision, mission and patient-first approach in Mulund West, Mumbai.",
-      },
-      { property: "og:title", content: "About Medstar Hospital" },
-      {
-        property: "og:description",
-        content:
+  head: () =>
+    buildPageHead({
+      title: "About Medstar Hospital — Mulund West, Mumbai",
+      description:
+        "Learn about Medstar Multispeciality Hospital and ICU — our story, founder, vision, mission and patient-first approach in Mulund West, Mumbai.",
+      path: "/about",
+      ogTitle: "About Medstar Hospital",
+      ogDescription:
+        "Our story, vision, mission and commitment to patient-first care in Mulund West, Mumbai.",
+      jsonLd: [
+        webPageSchema(
+          "AboutPage",
+          "About Medstar Multispeciality Hospital and ICU",
           "Our story, vision, mission and commitment to patient-first care in Mulund West, Mumbai.",
-      },
-    ],
-  }),
+          "/about",
+        ),
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ]),
+      ],
+    }),
   component: AboutPage,
 });
 
 function AboutPage() {
   const { t } = useTranslation();
+  const cashlessPoints = t("about.cashlessPoints", {
+    returnObjects: true,
+  }) as Array<{ title: string; body: string }>;
+  const faqs = t("about.faqs", { returnObjects: true }) as FaqEntry[];
 
   return (
     <div className="overflow-x-hidden">
       {/* Hero Section */}
       <section className="bg-hero">
         <div className="container-px mx-auto max-w-7xl py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
-          <Reveal className="lg:col-span-7 space-y-5">
-            <span className="eyebrow">
-              {t("about.aboutUs")}
-            </span>
+          <Reveal immediate className="lg:col-span-7 space-y-5">
+            <span className="eyebrow">{t("about.aboutUs")}</span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display text-navy tracking-tight leading-tight">
-              {t("about.title")} <span className="italic font-normal text-teal">{t("about.titleGradient")}</span>.
+              {t("about.title")}{" "}
+              <span className="italic font-normal text-teal">{t("about.titleGradient")}</span>.
             </h1>
             <p className="text-foreground/70 max-w-2xl leading-relaxed">{t("about.description")}</p>
           </Reveal>
-          <Reveal delay={120} className="lg:col-span-5">
+          <Reveal immediate delay={120} className="lg:col-span-5">
             <div className="rounded-3xl overflow-hidden shadow-elegant border bg-white">
               <img
                 src={deluxeRoomImg}
@@ -116,10 +128,10 @@ function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-7 space-y-5">
-            <span className="eyebrow">
-              {t("about.icuTitle")}
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl text-navy tracking-tight leading-tight">{t("about.icuHeading")}</h2>
+            <span className="eyebrow">{t("about.icuTitle")}</span>
+            <h2 className="font-display text-3xl sm:text-4xl text-navy tracking-tight leading-tight">
+              {t("about.icuHeading")}
+            </h2>
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-foreground/75">
               <p>{t("about.icuBody1")}</p>
               <p>{t("about.icuBody2")}</p>
@@ -149,9 +161,7 @@ function AboutPage() {
         <div className="container-px mx-auto max-w-7xl">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <Reveal className="lg:col-span-7 space-y-5">
-              <span className="eyebrow">
-                {t("about.whoWeAre")}
-              </span>
+              <span className="eyebrow">{t("about.whoWeAre")}</span>
               <h2 className="font-display text-3xl sm:text-4xl text-navy tracking-tight leading-tight">
                 {t("about.compassionateCare")}{" "}
                 <span className="italic font-normal text-teal">{t("about.closeToHome")}</span>.
@@ -178,6 +188,43 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* Special Cashless Facility + PMJAY, MJPJAY & Ayushman Bharat Section */}
+      <section className="container-px mx-auto max-w-7xl py-20">
+        <Reveal>
+          <div className="rounded-[2rem] border border-teal/25 bg-gradient-to-br from-white via-accent/30 to-white p-8 sm:p-12 shadow-elegant">
+            <div className="max-w-3xl space-y-4">
+              <span className="eyebrow">{t("about.cashlessEyebrow")}</span>
+              <h2 className="font-display text-3xl sm:text-4xl text-navy tracking-tight leading-tight">
+                {t("about.cashlessTitle")}{" "}
+                <span className="italic font-normal text-teal">{t("about.cashlessItalic")}</span>
+              </h2>
+              <p className="text-foreground/75 leading-relaxed">{t("about.cashlessBody")}</p>
+            </div>
+
+            <div className="mt-8 grid md:grid-cols-3 gap-5">
+              {cashlessPoints.map((pt) => (
+                <div key={pt.title} className="rounded-2xl border bg-white p-6 shadow-card">
+                  <CheckCircle2 className="size-6 text-teal mb-3" />
+                  <h3 className="font-display text-lg font-semibold text-navy">{pt.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{pt.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/insurance" className="btn-primary">
+                {t("about.cashlessBtnInsurance")} <ArrowRight className="size-4" />
+              </Link>
+              <Link to="/pmjay" className="btn-ghost">
+                {t("about.cashlessBtnPmjay")} <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <FaqSection eyebrow={t("about.faqEyebrow")} title={t("about.faqTitle")} items={faqs} />
+
       {/* Call to Action */}
       <section className="container-px mx-auto max-w-7xl py-20">
         <div className="rounded-[2rem] bg-navy text-white p-10 sm:p-14 text-center shadow-elegant relative overflow-hidden">
@@ -189,13 +236,14 @@ function AboutPage() {
             }}
           />
           <div className="relative space-y-5 max-w-xl mx-auto">
-            <h2 className="font-display text-3xl sm:text-4xl tracking-tight leading-tight">{t("about.careTitle")}</h2>
-            <p className="opacity-90 max-w-md mx-auto text-sm leading-relaxed">{t("about.careSubtitle")}</p>
+            <h2 className="font-display text-3xl sm:text-4xl tracking-tight leading-tight">
+              {t("about.careTitle")}
+            </h2>
+            <p className="opacity-90 max-w-md mx-auto text-sm leading-relaxed">
+              {t("about.careSubtitle")}
+            </p>
             <div className="flex flex-wrap gap-3 justify-center pt-2">
-              <Link
-                to="/contact"
-                className="btn-ghost bg-white text-navy"
-              >
+              <Link to="/contact" className="btn-ghost bg-white text-navy">
                 {t("about.bookAppointment")} <ArrowRight className="size-4" />
               </Link>
               <Link

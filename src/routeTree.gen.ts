@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PmjayRouteImport } from './routes/pmjay'
+import { Route as PatientInfoRouteImport } from './routes/patient-info'
 import { Route as InsuranceRouteImport } from './routes/insurance'
 import { Route as IcuRouteImport } from './routes/icu'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as FacilitiesRouteImport } from './routes/facilities'
 import { Route as DoctorsRouteImport } from './routes/doctors'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
@@ -30,6 +32,11 @@ const PmjayRoute = PmjayRouteImport.update({
   path: '/pmjay',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PatientInfoRoute = PatientInfoRouteImport.update({
+  id: '/patient-info',
+  path: '/patient-info',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsuranceRoute = InsuranceRouteImport.update({
   id: '/insurance',
   path: '/insurance',
@@ -43,6 +50,11 @@ const IcuRoute = IcuRouteImport.update({
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacilitiesRoute = FacilitiesRouteImport.update({
+  id: '/facilities',
+  path: '/facilities',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DoctorsRoute = DoctorsRouteImport.update({
@@ -76,9 +88,11 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/doctors': typeof DoctorsRoute
+  '/facilities': typeof FacilitiesRoute
   '/gallery': typeof GalleryRoute
   '/icu': typeof IcuRoute
   '/insurance': typeof InsuranceRoute
+  '/patient-info': typeof PatientInfoRoute
   '/pmjay': typeof PmjayRoute
   '/services': typeof ServicesRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
@@ -88,9 +102,11 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/doctors': typeof DoctorsRoute
+  '/facilities': typeof FacilitiesRoute
   '/gallery': typeof GalleryRoute
   '/icu': typeof IcuRoute
   '/insurance': typeof InsuranceRoute
+  '/patient-info': typeof PatientInfoRoute
   '/pmjay': typeof PmjayRoute
   '/services': typeof ServicesRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
@@ -101,9 +117,11 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/doctors': typeof DoctorsRoute
+  '/facilities': typeof FacilitiesRoute
   '/gallery': typeof GalleryRoute
   '/icu': typeof IcuRoute
   '/insurance': typeof InsuranceRoute
+  '/patient-info': typeof PatientInfoRoute
   '/pmjay': typeof PmjayRoute
   '/services': typeof ServicesRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
@@ -115,9 +133,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/doctors'
+    | '/facilities'
     | '/gallery'
     | '/icu'
     | '/insurance'
+    | '/patient-info'
     | '/pmjay'
     | '/services'
     | '/services/$slug'
@@ -127,9 +147,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/doctors'
+    | '/facilities'
     | '/gallery'
     | '/icu'
     | '/insurance'
+    | '/patient-info'
     | '/pmjay'
     | '/services'
     | '/services/$slug'
@@ -139,9 +161,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/doctors'
+    | '/facilities'
     | '/gallery'
     | '/icu'
     | '/insurance'
+    | '/patient-info'
     | '/pmjay'
     | '/services'
     | '/services/$slug'
@@ -152,9 +176,11 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DoctorsRoute: typeof DoctorsRoute
+  FacilitiesRoute: typeof FacilitiesRoute
   GalleryRoute: typeof GalleryRoute
   IcuRoute: typeof IcuRoute
   InsuranceRoute: typeof InsuranceRoute
+  PatientInfoRoute: typeof PatientInfoRoute
   PmjayRoute: typeof PmjayRoute
   ServicesRoute: typeof ServicesRouteWithChildren
 }
@@ -173,6 +199,13 @@ declare module '@tanstack/react-router' {
       path: '/pmjay'
       fullPath: '/pmjay'
       preLoaderRoute: typeof PmjayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patient-info': {
+      id: '/patient-info'
+      path: '/patient-info'
+      fullPath: '/patient-info'
+      preLoaderRoute: typeof PatientInfoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insurance': {
@@ -194,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/facilities': {
+      id: '/facilities'
+      path: '/facilities'
+      fullPath: '/facilities'
+      preLoaderRoute: typeof FacilitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doctors': {
@@ -251,9 +291,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   DoctorsRoute: DoctorsRoute,
+  FacilitiesRoute: FacilitiesRoute,
   GalleryRoute: GalleryRoute,
   IcuRoute: IcuRoute,
   InsuranceRoute: InsuranceRoute,
+  PatientInfoRoute: PatientInfoRoute,
   PmjayRoute: PmjayRoute,
   ServicesRoute: ServicesRouteWithChildren,
 }

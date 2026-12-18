@@ -1,73 +1,155 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Phone, Siren, ArrowRight, ShieldCheck, Activity, Stethoscope, Ambulance } from "lucide-react";
+import {
+  Activity,
+  Ambulance,
+  ArrowRight,
+  Phone,
+  ShieldCheck,
+  Siren,
+  Stethoscope,
+} from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Reveal } from "@/components/Reveal";
-import { SITE } from "@/lib/site";
+import { FaqSection, type FaqEntry } from "@/components/FaqSection";
+import { ICU_GALLERY_ITEMS, SITE } from "@/lib/site";
+import { breadcrumbSchema, buildPageHead, webPageSchema } from "@/lib/seo";
+import icuMainImg from "@/assets/iccu 2.jpg";
 
 export const Route = createFileRoute("/icu")({
-  head: () => ({
-    meta: [
-      { title: "ICU & Emergency Care — Medstar Hospital Mulund" },
-      { name: "description", content: "24×7 multi-parameter ICU, trained intensivists, ventilator support and rapid emergency response at Medstar, Mulund West." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "ICU & Emergency Care — Medstar Hospital Mulund",
+      description:
+        "24×7 multi-parameter ICU, trained intensivists, ventilator support and rapid emergency response at Medstar, Mulund West.",
+      path: "/icu",
+      ogTitle: "24×7 ICU & Emergency Care — Medstar Hospital Mulund",
+      ogDescription:
+        "10-bed multi-parameter ICU, ventilator support, intensivists and in-house ambulance ready around the clock in Mulund West, Mumbai.",
+      jsonLd: [
+        webPageSchema(
+          "MedicalWebPage",
+          "ICU & Emergency Care — Medstar Hospital Mulund",
+          "24×7 multi-parameter ICU, trained intensivists, ventilator support and rapid emergency response.",
+          "/icu",
+        ),
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "ICU & Emergency", path: "/icu" },
+        ]),
+      ],
+    }),
   component: ICU,
 });
 
-const CAPABILITIES = [
-  { icon: Activity, title: "Multi-parameter monitoring", body: "Every ICU bed is continuously monitored for cardiac, respiratory and haemodynamic parameters." },
-  { icon: Stethoscope, title: "Intensivist-led team", body: "Round-the-clock intensivists supported by trained critical-care nurses at a 1:1 ratio." },
-  { icon: ShieldCheck, title: "Ventilator & life support", body: "Invasive & non-invasive ventilators, BiPAP, high-flow oxygen and cardiac defibrillation." },
-  { icon: Ambulance, title: "In-house ambulance", body: "Fully equipped ambulance service with trained paramedics for rapid pick-up and transfers." },
-];
+const CAPABILITY_ICONS = [Activity, Stethoscope, ShieldCheck, Ambulance] as const;
 
 function ICU() {
+  const { t } = useTranslation();
+  const capabilities = t("icu.capabilities", {
+    returnObjects: true,
+  }) as Array<{ title: string; body: string }>;
+  const faqs = t("icu.faqs", { returnObjects: true }) as FaqEntry[];
+
   return (
     <div>
       <section className="relative overflow-hidden">
         <div className="container-px mx-auto max-w-7xl py-16 md:py-24">
-          <div className="relative overflow-hidden rounded-[2rem] ink-panel p-10 md:p-16 lg:p-20">
+          <div className="relative overflow-hidden rounded-[2rem] ink-panel p-8 sm:p-12 lg:p-16">
             <div className="absolute inset-0 grid-lines opacity-20 pointer-events-none" />
             <div className="absolute -top-10 -right-10 size-80 rounded-full bg-teal/25 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-16 -left-10 size-96 rounded-full bg-red/15 blur-3xl pointer-events-none" />
-            <Reveal>
-              <span className="eyebrow-dark"><Siren className="size-3 text-red animate-pulse-soft" /> Critical Care</span>
-              <h1 className="mt-6 font-display text-5xl md:text-7xl lg:text-8xl tracking-[-0.03em] leading-[0.98] max-w-4xl">
-                Ready before you
-                <span className="italic text-teal font-normal"> even arrive.</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-white/70 leading-relaxed">
-                Our ICU is staffed and monitored around the clock, with rapid triage, ventilator support and specialist backup available at every hour.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href={SITE.phoneLink} className="btn-red">
-                  <Phone className="size-4" /> Emergency {SITE.phone}
-                </a>
-                <Link to="/contact" className="btn-ghost bg-white text-navy">Get directions <ArrowRight className="size-4" /></Link>
-              </div>
-            </Reveal>
+            <div className="relative grid lg:grid-cols-12 gap-10 items-center">
+              <Reveal immediate className="lg:col-span-7">
+                <span className="eyebrow-dark">
+                  <Siren className="size-3 text-red animate-pulse-soft" /> {t("icu.badge")}
+                </span>
+                <h1 className="mt-6 font-display text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-[1.02]">
+                  {t("icu.title")}{" "}
+                  <span className="italic text-teal font-normal">{t("icu.titleItalic")}</span>
+                </h1>
+                <p className="mt-6 max-w-xl text-white/75 leading-relaxed">{t("icu.subtitle")}</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a href={SITE.phoneLink} className="btn-red">
+                    <Phone className="size-4" /> {t("icu.emergencyBtn")} {SITE.phone}
+                  </a>
+                  <Link to="/contact" className="btn-ghost bg-white text-navy">
+                    {t("icu.directionsBtn")} <ArrowRight className="size-4" />
+                  </Link>
+                </div>
+              </Reveal>
+
+              <Reveal immediate delay={120} className="lg:col-span-5">
+                <div className="rounded-2xl overflow-hidden border border-white/15 aspect-[4/3]">
+                  <img
+                    src={icuMainImg}
+                    alt={t("facilities.items.icu.alt")}
+                    className="size-full object-cover"
+                  />
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="container-px mx-auto max-w-7xl py-16 md:py-24">
+      <section className="container-px mx-auto max-w-7xl py-16 md:py-20">
         <Reveal>
-          <span className="eyebrow"><span className="size-1.5 rounded-full bg-red" /> Capabilities</span>
-          <h2 className="mt-5 font-display text-4xl md:text-5xl text-navy tracking-[-0.03em] leading-[1.02] max-w-2xl">
-            What our ICU is built to do.
+          <span className="eyebrow">
+            <span className="size-1.5 rounded-full bg-red" /> {t("icu.capabilitiesEyebrow")}
+          </span>
+          <h2 className="mt-5 font-display text-3xl sm:text-4xl md:text-5xl text-navy tracking-[-0.03em] leading-[1.06] max-w-2xl">
+            {t("icu.capabilitiesTitle")}
           </h2>
         </Reveal>
         <div className="mt-12 grid sm:grid-cols-2 gap-4">
-          {CAPABILITIES.map((c, i) => (
-            <Reveal key={c.title} delay={i * 80}>
-              <div className="rounded-2xl bg-white border p-7 h-full card-lift">
-                <span className="grid place-items-center size-11 rounded-full bg-navy text-white"><c.icon className="size-5" /></span>
-                <h3 className="mt-5 font-display text-2xl text-navy leading-tight">{c.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{c.body}</p>
-              </div>
+          {capabilities.map((c, i) => {
+            const Icon = CAPABILITY_ICONS[i % CAPABILITY_ICONS.length];
+            return (
+              <Reveal key={c.title} delay={i * 70}>
+                <div className="rounded-2xl border bg-white p-7 h-full card-lift">
+                  <span className="grid place-items-center size-11 rounded-full bg-navy text-white mb-6">
+                    <Icon className="size-5" />
+                  </span>
+                  <h3 className="font-display text-2xl text-navy">{c.title}</h3>
+                  <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">{c.body}</p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Genuine ICU Photos Gallery */}
+      <section className="container-px mx-auto max-w-7xl py-12 md:py-16">
+        <Reveal className="max-w-2xl space-y-3 mb-10">
+          <span className="eyebrow">{t("icu.galleryEyebrow")}</span>
+          <h2 className="font-display text-3xl sm:text-4xl text-navy tracking-tight">
+            {t("icu.galleryTitle")}
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">{t("icu.gallerySubtitle")}</p>
+        </Reveal>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {ICU_GALLERY_ITEMS.map((item, idx) => (
+            <Reveal key={item.id} delay={(idx % 3) * 70}>
+              <figure className="overflow-hidden rounded-2xl border bg-card shadow-card h-full flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden bg-muted">
+                  <img
+                    src={item.src}
+                    alt={t(`gallery.items.${item.id}.alt`)}
+                    loading="lazy"
+                    className="size-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <figcaption className="p-4 text-sm font-semibold text-navy font-display">
+                  {t(`gallery.items.${item.id}.caption`)}
+                </figcaption>
+              </figure>
             </Reveal>
           ))}
         </div>
       </section>
+
+      <FaqSection eyebrow={t("icu.faqEyebrow")} title={t("icu.faqTitle")} items={faqs} />
     </div>
   );
 }
