@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AlertCircle, ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { FACILITIES_ITEMS, SITE } from "@/lib/site";
 import { breadcrumbSchema, buildPageHead, webPageSchema } from "@/lib/seo";
@@ -48,14 +48,6 @@ function FacilitiesPage() {
               {t("facilities.subtitle")}
             </p>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Transparency / Admin Verification Banner */}
-      <section className="container-px mx-auto max-w-7xl pt-10">
-        <div className="rounded-2xl border border-teal/25 bg-accent/40 p-4 sm:p-5 flex items-start gap-3 text-sm text-navy">
-          <AlertCircle className="size-5 text-teal shrink-0 mt-0.5" />
-          <p className="leading-relaxed">{t("facilities.verificationBanner")}</p>
         </div>
       </section>
 

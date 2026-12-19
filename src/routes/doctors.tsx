@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { AlertCircle, ArrowUpRight, Award, Clock, GraduationCap, Search, Star } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Award, GraduationCap, Search, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Reveal } from "@/components/Reveal";
 import { FaqSection, type FaqEntry } from "@/components/FaqSection";
@@ -222,22 +222,6 @@ function Doctors() {
                               </dd>
                             </div>
                           </div>
-
-                          <div className="flex items-start gap-2">
-                            <Clock className="size-3.5 text-navy/60 shrink-0 mt-0.5" />
-                            <div>
-                              <dt className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                                {t("doctors.timingsLabel")}
-                              </dt>
-                              <dd
-                                className={
-                                  d.timings ? "font-medium text-navy" : "italic text-amber-800"
-                                }
-                              >
-                                {d.timings ?? t("doctors.timingsPlaceholder")}
-                              </dd>
-                            </div>
-                          </div>
                         </dl>
                       </div>
 
@@ -268,8 +252,6 @@ function Doctors() {
           </div>
         )}
       </section>
-
-      <FaqSection eyebrow={t("doctors.faqEyebrow")} title={t("doctors.faqTitle")} items={faqs} />
 
       <FaqSection eyebrow={t("doctors.faqEyebrow")} title={t("doctors.faqTitle")} items={faqs} />
     </div>

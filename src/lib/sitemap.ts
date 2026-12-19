@@ -12,7 +12,6 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/services", changefreq: "weekly", priority: "0.9" },
   { path: "/doctors", changefreq: "weekly", priority: "0.9" },
   { path: "/icu", changefreq: "monthly", priority: "0.9" },
-  { path: "/patient-info", changefreq: "monthly", priority: "0.8" },
   { path: "/contact", changefreq: "monthly", priority: "0.8" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },
   { path: "/insurance", changefreq: "monthly", priority: "0.8" },

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Phone, ArrowUpRight, Globe } from "lucide-react";
+import { Menu, X, Phone, Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SITE } from "@/lib/site";
 import { LANG_STORAGE_KEY, type SupportedLanguage } from "@/lib/i18n";
@@ -13,7 +13,6 @@ const NAV_ITEMS = [
   { to: "/services", key: "nav.services" },
   { to: "/doctors", key: "nav.doctors" },
   { to: "/icu", key: "nav.icu" },
-  { to: "/patient-info", key: "nav.patientInfo" },
   { to: "/insurance", key: "nav.insurance" },
   { to: "/pmjay", key: "nav.pmjay" },
   { to: "/gallery", key: "nav.gallery" },
@@ -60,9 +59,9 @@ export function Header() {
       className={`fixed inset-x-0 z-50 transition-all duration-500 ${scrolled ? "top-2.5" : "top-4"}`}
     >
       <div className="px-3 sm:px-6 lg:px-8 mx-auto max-w-[106rem]">
-        <div className="glass-nav bg-white/90 rounded-2xl sm:rounded-full pl-3.5 sm:pl-4 pr-3 py-2.5 sm:py-3 flex items-center justify-between gap-3">
-          {/* Larger Brand Logo */}
-          <Link to="/" className="flex items-center gap-3 pl-1 pr-2 shrink-0 group">
+        <div className="glass-nav bg-white/90 rounded-2xl sm:rounded-full pl-3.5 sm:pl-5 pr-3 sm:pr-4 py-2.5 sm:py-3 flex items-center justify-between gap-3 xl:gap-5">
+          {/* Larger Brand Logo & Hospital Name */}
+          <Link to="/" className="flex items-center gap-3.5 pl-1 pr-2 shrink-0 group">
             <span className="relative grid place-items-center size-12 sm:size-14 rounded-full bg-white overflow-hidden shadow-soft border border-navy/10 transition-transform duration-300 group-hover:scale-105 shrink-0">
               <img
                 src={medstarLogo}
@@ -73,11 +72,11 @@ export function Header() {
               />
               <span className="absolute inset-0 rounded-full ring-1 ring-teal/40 animate-pulse-ring" />
             </span>
-            <span className="flex flex-col leading-tight">
-              <span className="font-display text-base sm:text-lg font-bold text-navy tracking-tight whitespace-nowrap">
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-lg sm:text-xl xl:text-[22px] font-bold text-navy tracking-tight whitespace-nowrap">
                 {t("common.hospitalShort")}
               </span>
-              <span className="text-[10.5px] font-semibold text-teal uppercase tracking-[0.18em] mt-0.5 whitespace-nowrap">
+              <span className="text-[11px] sm:text-xs font-semibold text-teal uppercase tracking-[0.16em] mt-1 whitespace-nowrap">
                 {t("common.hospitalShortSub")}
               </span>
             </span>
@@ -138,16 +137,6 @@ export function Header() {
             >
               <Phone className="size-4" /> {SITE.phone}
             </a>
-
-            <Link
-              to="/contact"
-              className="hidden sm:inline-flex items-center gap-2 bg-navy text-white pl-4 pr-3 py-2.5 rounded-full text-[13.5px] font-semibold hover:bg-teal transition-colors group whitespace-nowrap shadow-soft"
-            >
-              {t("common.bookAppointment")}
-              <span className="grid place-items-center size-5 rounded-full bg-white/15 group-hover:bg-white/25 transition">
-                <ArrowUpRight className="size-3.5" />
-              </span>
-            </Link>
 
             <button
               type="button"

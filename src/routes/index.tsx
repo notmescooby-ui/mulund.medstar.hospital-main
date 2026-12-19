@@ -724,7 +724,7 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ 9. INSURANCE, PMJAY & PATIENT INFO CENTRE ============ */}
+      {/* ============ 9. INSURANCE & PMJAY / MJPJAY ============ */}
       <section className="bg-soft py-20">
         <div className="container-px mx-auto max-w-7xl grid lg:grid-cols-2 gap-6">
           <Reveal>
@@ -743,9 +743,6 @@ function Home() {
                 <Link to="/insurance" className="btn-primary">
                   {t("home.insuranceCta")} <ArrowRight className="size-4" />
                 </Link>
-                <Link to="/pmjay" className="btn-ghost">
-                  {t("home.pmjayCta")} <ArrowRight className="size-4" />
-                </Link>
               </div>
             </div>
           </Reveal>
@@ -754,17 +751,15 @@ function Home() {
             <div className="rounded-3xl border bg-navy text-white p-8 sm:p-10 shadow-elegant h-full flex flex-col justify-between gap-6 relative overflow-hidden">
               <div className="absolute -top-12 -right-12 size-48 rounded-full bg-teal/20 blur-2xl pointer-events-none" />
               <div className="relative">
-                <span className="eyebrow-dark">{t("home.patientInfoBannerEyebrow")}</span>
-                <h2 className="mt-4 font-display text-3xl leading-tight">
-                  {t("home.patientInfoBannerTitle")}
-                </h2>
+                <span className="eyebrow-dark">{t("pmjay.badge")}</span>
+                <h2 className="mt-4 font-display text-3xl leading-tight">{t("pmjay.ctaTitle")}</h2>
                 <p className="mt-3 text-sm sm:text-base text-white/75 leading-relaxed">
-                  {t("home.patientInfoBannerBody")}
+                  {t("pmjay.ctaBody")}
                 </p>
               </div>
               <div className="relative">
-                <Link to="/patient-info" className="btn-ghost bg-white text-navy">
-                  {t("home.patientInfoBannerCta")} <ArrowRight className="size-4" />
+                <Link to="/pmjay" className="btn-ghost bg-white text-navy">
+                  {t("home.pmjayCta")} <ArrowRight className="size-4" />
                 </Link>
               </div>
             </div>

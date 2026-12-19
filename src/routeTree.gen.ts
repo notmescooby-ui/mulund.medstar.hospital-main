@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PmjayRouteImport } from './routes/pmjay'
-import { Route as PatientInfoRouteImport } from './routes/patient-info'
 import { Route as InsuranceRouteImport } from './routes/insurance'
 import { Route as IcuRouteImport } from './routes/icu'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -30,11 +29,6 @@ const ServicesRoute = ServicesRouteImport.update({
 const PmjayRoute = PmjayRouteImport.update({
   id: '/pmjay',
   path: '/pmjay',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PatientInfoRoute = PatientInfoRouteImport.update({
-  id: '/patient-info',
-  path: '/patient-info',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InsuranceRoute = InsuranceRouteImport.update({
@@ -92,7 +86,6 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/icu': typeof IcuRoute
   '/insurance': typeof InsuranceRoute
-  '/patient-info': typeof PatientInfoRoute
   '/pmjay': typeof PmjayRoute
   '/services': typeof ServicesRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
@@ -106,7 +99,6 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/icu': typeof IcuRoute
   '/insurance': typeof InsuranceRoute
-  '/patient-info': typeof PatientInfoRoute
   '/pmjay': typeof PmjayRoute
   '/services': typeof ServicesRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
@@ -121,7 +113,6 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/icu': typeof IcuRoute
   '/insurance': typeof InsuranceRoute
-  '/patient-info': typeof PatientInfoRoute
   '/pmjay': typeof PmjayRoute
   '/services': typeof ServicesRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
@@ -137,7 +128,6 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/icu'
     | '/insurance'
-    | '/patient-info'
     | '/pmjay'
     | '/services'
     | '/services/$slug'
@@ -151,7 +141,6 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/icu'
     | '/insurance'
-    | '/patient-info'
     | '/pmjay'
     | '/services'
     | '/services/$slug'
@@ -165,7 +154,6 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/icu'
     | '/insurance'
-    | '/patient-info'
     | '/pmjay'
     | '/services'
     | '/services/$slug'
@@ -180,7 +168,6 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   IcuRoute: typeof IcuRoute
   InsuranceRoute: typeof InsuranceRoute
-  PatientInfoRoute: typeof PatientInfoRoute
   PmjayRoute: typeof PmjayRoute
   ServicesRoute: typeof ServicesRouteWithChildren
 }
@@ -199,13 +186,6 @@ declare module '@tanstack/react-router' {
       path: '/pmjay'
       fullPath: '/pmjay'
       preLoaderRoute: typeof PmjayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/patient-info': {
-      id: '/patient-info'
-      path: '/patient-info'
-      fullPath: '/patient-info'
-      preLoaderRoute: typeof PatientInfoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insurance': {
@@ -295,7 +275,6 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   IcuRoute: IcuRoute,
   InsuranceRoute: InsuranceRoute,
-  PatientInfoRoute: PatientInfoRoute,
   PmjayRoute: PmjayRoute,
   ServicesRoute: ServicesRouteWithChildren,
 }

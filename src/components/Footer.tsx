@@ -64,11 +64,6 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/patient-info" className="hover:text-primary transition">
-                {t("nav.patientInfo")}
-              </Link>
-            </li>
-            <li>
               <Link to="/insurance" className="hover:text-primary transition">
                 {t("nav.insurance")}
               </Link>
